@@ -25,16 +25,16 @@
     ],
     "require": {
         "php": "^8.5",
-        "illuminate/collections": " ^12.0 || ^13.0 || ^14.0 || dev-master",
-        "illuminate/console": " ^12.0 || ^13.0 || ^14.0",
-        "illuminate/container": " ^12.0 || ^13.0 || ^14.0",
-        "illuminate/filesystem": " ^12.0 || ^13.0 || ^14.0",
-        "illuminate/queue": " ^12.0 || ^13.0 || ^14.0",
-        "illuminate/support": " ^12.0 || ^13.0 || ^14.0",
-        "illuminate/view": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/collections": "^12.0 || ^13.0 || ^14.0 || dev-master",
+        "illuminate/console": "^12.0 || ^13.0 || ^14.0",
+        "illuminate/container": "^12.0 || ^13.0 || ^14.0",
+        "illuminate/filesystem": "^12.0 || ^13.0 || ^14.0",
+        "illuminate/queue": "^12.0 || ^13.0 || ^14.0",
+        "illuminate/support": "^12.0 || ^13.0 || ^14.0",
+        "illuminate/view": "^12.0 || ^13.0 || ^14.0",
         "league/commonmark": "^2.4",
         "michelf/php-markdown": "^2.0",
-        "mnapoli/front-yaml": "^2.0",
+        "mnapoli/front-yaml": "^2.0.6",
         "nunomaduro/collision": "^8.1",
         "ramsey/uuid": "^4.9",
         "spatie/laravel-ignition": "^2.4",
@@ -48,7 +48,7 @@
     },
     "require-dev": {
         "laravel/pint": "^1.16",
-        "mockery/mockery": "^1.6",
+        "mockery/mockery": "^1.6.12",
         "phpunit/phpunit": "^13.0"
     },
     "autoload": {
@@ -63,6 +63,9 @@
         "psr-4": {
             "Tests\\": "tests/"
         }
+    },
+    "conflict": {
+        "nette/schema": "<1.3.1"
     },
     "bin": [
         "jigsaw"

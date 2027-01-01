@@ -46,20 +46,11 @@ class HandleExceptions
             $previousHandler = set_error_handler(static fn () => null);
             restore_error_handler();
 
-            if ($previousHandler === null) {
+            if ($previousHandler === null || (class_exists(ErrorHandler::class) && $previousHandler instanceof ErrorHandler)) {
                 break;
             }
 
             restore_error_handler();
-        }
-
-        if (class_exists(ErrorHandler::class)) {
-            $instance = ErrorHandler::instance();
-
-            if ((fn () => $this->enabled ?? false)->call($instance)) {
-                $instance->disable();
-                $instance->enable();
-            }
         }
     }
 

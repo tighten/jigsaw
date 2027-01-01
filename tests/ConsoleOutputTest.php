@@ -42,7 +42,6 @@ class ConsoleOutputTest extends PHPUnitTestCase
         $output->setDecorated(true);
 
         $streamProperty = new ReflectionProperty(StreamOutput::class, 'stream');
-        $streamProperty->setAccessible(true);
         $streamProperty->setValue($output, $stream);
 
         return $output;
@@ -51,7 +50,6 @@ class ConsoleOutputTest extends PHPUnitTestCase
     private function readStream(ConsoleOutput $output): string
     {
         $streamProperty = new ReflectionProperty(StreamOutput::class, 'stream');
-        $streamProperty->setAccessible(true);
         $stream = $streamProperty->getValue($output);
 
         rewind($stream);

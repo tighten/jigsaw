@@ -31,16 +31,11 @@ class TestCase extends PHPUnit
 
     protected string $tmp;
 
-    public function __construct($name = null, array $data = [], $dataName = '')
-    {
-        parent::__construct($name, $data, $dataName);
-
-        $this->filesystem = new Filesystem;
-    }
-
     protected function setUp(): void
     {
         parent::setUp();
+
+        $this->filesystem = new Filesystem;
 
         $this->createTmp();
 
